@@ -1,45 +1,136 @@
-# Panduan Penggunaan Template AI Frontend Development
+# HOW_TO_USE — Cara Memakai Prompt AI Frontend Development
 
-Selamat datang di kerangka kerja pengembangan frontend dengan bantuan AI Gemini. Dokumen ini akan memandu Anda dalam menggunakan template ini secara efektif.
+Dokumen ini ditujukan **untuk orang yang ingin memakai prompt AI** (mis. GPT) agar bisa bekerja sebagai _frontend engineer_ dengan aman (anti-halu), terarah, dan berkelanjutan.
 
-## Struktur File Template
+---
 
-- **`AI_INTRUCTION.md`**: Instruksi dasar dan permanen untuk proyek Anda. (Konstitusi Proyek)
-- **`api.spec.md`**: Placeholder untuk dokumentasi API Anda.
-- **`prompt_fitur_template.md`**: Template untuk setiap tugas/fitur baru.
-- **`HOW_TO_USE.md`**: Panduan yang sedang Anda baca ini.
+## 1) Konsep Utama (yang perlu dipahami dulu)
 
-## Alur Kerja (Langkah per Langkah)
+- **AI_INTRUCTION.md** → "Konstitusi". Aturan global, failsafe anti-halu, format output, dan template autentikasi.
+- **api.spec.md** → Hanya **endpoints** (kontrak FE↔BE). Tidak berisi kebijakan auth — rujuk ke AI_INTRUCTION.
+- **prompt_fitur_template.md** → Brief per fitur/sprint. Inilah yang Anda kirim ke AI saat ingin membangun fitur tertentu.
 
-### Langkah 1: Persiapan Awal Proyek Baru
+> **Aturan emas**: AI hanya boleh merujuk ke file-file ini. Jika sesuatu tidak tertulis di sini, **AI wajib bertanya** (tidak boleh berasumsi).
 
-1.  Salin file `AI_INTRUCTION.md`, `api.spec.md`, dan `prompt_fitur_template.md` ke direktori root proyek baru Anda.
+---
 
-### Langkah 2: Konfigurasi Proyek (`AI_INTRUCTION.md`)
+## 2) Prasyarat Singkat
 
-1.  Buka file `AI_INTRUCTION.md`.
-2.  Isi semua bagian yang ada di dalam kurung siku `[...]` sesuai dengan spesifikasi proyek Anda (Tumpukan Teknologi, detail Autentikasi, dll).
-3.  Pastikan nama file API di dalam `AI_INTRUCTION.md` sudah sesuai (misalnya, menunjuk ke `api.spec.md`).
-4.  Simpan file. Langkah ini hanya dilakukan **sekali** di awal proyek.
+- Editor (VS Code atau sejenis) + ekstensi chat AI (opsional) atau gunakan ChatGPT Web.
+- Kode proyek FE (mis. Next.js) dengan struktur dasar sesuai `AI_INTRUCTION.md`.
+- Tautan/berkas desain (Figma/PNG/PDF) bila ada.
 
-### Langkah 3: Definisikan API (`api.spec.md`)
+---
 
-1.  Buka file `api.spec.md`.
-2.  Isi dengan dokumentasi API dari backend yang relevan dengan proyek Anda. Semakin detail, semakin baik.
+## 3) Quickstart (5 langkah)
 
-### Langkah 4: Mengerjakan Fitur Baru
+1. **Letakkan file** `AI_INTRUCTION.md`, `api.spec.md`, dan `prompt_fitur_template.md` di root proyek.
+2. **Isi placeholder** di `AI_INTRUCTION.md` (tech stack, aturan, template auth—pilih salah satu).
+3. **Pastikan** `api.spec.md` hanya berisi endpoint yang valid & konsisten.
+4. Untuk fitur baru, **duplikasi** `prompt_fitur_template.md` → `prompt_fitur_<nama>.md`, lalu **isi** placeholdernya.
+5. **Panggil AI** dengan instruksi ringkas, mis.:
+   `Kerjakan fitur Users sesuai instruksi di @workspace /prompt_fitur_users.md`
 
-1.  Salin file `prompt_fitur_template.md` dan ganti namanya sesuai dengan fitur yang akan dikerjakan. Contoh: `prompt_fitur_users.md`.
-2.  Buka file baru tersebut (`prompt_fitur_users.md`).
-3.  Isi detail fitur yang ingin Anda buat, seperti route, fungsionalitas, dan endpoint API yang digunakan.
-4.  Buka chat Gemini di VS Code, lalu tulis prompt singkat untuk memulai:
+> Tips: Beberapa tool mendukung mention file `@workspace`/"Attach file". Kalau tidak, **paste isi file** ke chat.
 
-    **`Kerjakan fitur Users sesuai instruksi di @workspace /prompt_fitur_users.md`**
+---
 
-    Gemini akan secara otomatis membaca `AI_INTRUCTION.md` dan `api.spec.md` sebagai konteks tambahan.
+## 4) Cara Memanggil AI (contoh prompt)
 
-### Langkah 5: Iterasi
+**Skenario 1 — Build fitur dari nol**
 
-Ulangi **Langkah 4** untuk setiap fitur atau tugas baru dalam sprint Anda.
+```
+Kerjakan fitur Users sesuai instruksi di dokumen berikut.
+- AI Rules: (tempel isi AI_INTRUCTION.md)
+- API: (tempel isi api.spec.md atau bagian Users saja)
+- Fitur: (tempel isi prompt_fitur_users.md)
+Berikan output: struktur direktori + semua file kode terkait.
+```
 
-Selamat bekerja!
+**Skenario 2 — Iterasi kecil (bugfix/penyempurnaan)**
+
+```
+Perbaiki validasi email pada form create user sesuai prompt_fitur_users.md.
+Output: diff patch + file lengkap yang terdampak.
+```
+
+**Skenario 3 — Tambah halaman**
+
+```
+Tambahkan halaman edit user sesuai prompt_fitur_users.md §Rincian Implementasi poin 2.
+Output: file halaman + komponen pendukung + service bila perlu.
+```
+
+---
+
+## 5) Do & Don't (agar AI tidak halu)
+
+**Do**
+
+- Paste/attach **AI_INTRUCTION.md** + **api.spec.md** + **prompt fitur** saat memulai.
+- Minta **best-effort** + AI **wajib bertanya** jika ambigu.
+- Minta **validasi diri** sebelum output (buildable, tidak ada placeholder tersisa).
+
+**Don't**
+
+- Jangan memberi instruksi di luar tiga dokumen itu.
+- Jangan membiarkan AI menambah endpoint/fitur yang **tidak ada** di `api.spec.md`/prompt.
+- Jangan mengabaikan error/ambigu—harus dikonfirmasi dulu.
+
+---
+
+## 6) Alur Continuous Development (sinkron & berkelanjutan)
+
+1. **Ubah `api.spec.md`** → Segera **sinkronkan** service layer, test (MSW/Jest), dan prompt fitur terkait.
+2. **Ubah `AI_INTRUCTION.md`** (aturan global) → Review prompt fitur yang terdampak.
+3. **Tambah fitur baru** → Duplikasi template fitur, isi placeholder, panggil AI.
+4. **Catat perubahan** (semver & changelog) sesuai §15 di AI_INTRUCTION.
+
+Checklist cepat sebelum commit:
+
+- [ ] Endpoint cocok dengan `api.spec.md`
+- [ ] Tidak ada improvisasi di luar prompt
+- [ ] Tersedia test minimal (RTL/Jest) + MSW handler
+- [ ] Build lulus (tsc + `npm run build`)
+
+---
+
+## 7) Troubleshooting
+
+- **AI mengarang (halu)** → Pastikan Anda mengirimkan ketiga file; tegaskan failsafe; minta AI menyebutkan sumber yang dipakai.
+- **Request mutasi gagal** → Pastikan `withCredentials: true` dan header `X-CSRF-Token` (lihat template autentikasi di AI_INTRUCTION).
+- **Ketidakselarasan UI ↔ API** → Periksa tabel pemetaan endpoint di prompt fitur; revisi jika ada perubahan di `api.spec.md`.
+- **Output tidak buildable** → Minta AI lakukan self-check (lint/tsc) dan koreksi hingga lulus build.
+
+---
+
+## 8) FAQ Singkat
+
+**Q: Bolehkah menambah file referensi lain?**
+A: Boleh, selama **disebutkan eksplisit** di prompt dan tidak bertentangan dengan tiga dokumen utama.
+
+**Q: Bolehkah AI browsing atau pakai sumber eksternal?**
+A: Hanya jika diinstruksikan jelas dan sumbernya **wajib** dikutip; default-nya **tidak**.
+
+**Q: Bagaimana jika ada konflik antar dokumen?**
+A: Ikuti hierarki di AI_INTRUCTION §1.2 dan failsafe §1.3. Jika masih ragu, **minta konfirmasi**.
+
+---
+
+## 9) Contoh Alur Nyata (Users CRUD)
+
+1. Duplikasi template → `prompt_fitur_users.md` dan isi placeholder.
+2. Jalankan prompt "Kerjakan fitur Users ..." (lihat §4).
+3. Tinjau output: halaman list, create, edit; service & hooks; test & MSW.
+4. Jika API berubah, update `api.spec.md` → jalankan kembali sinkronisasi (§6).
+
+> Dengan pola ini, Anda bisa menambah fitur berikutnya (Topics/Materials/Assignments) tanpa kehilangan konsistensi.
+
+---
+
+## 10) Ringkasan
+
+- **AI_INTRUCTION.md** menjaga AI tetap **grounded & anti-halu**.
+- **api.spec.md** adalah sumber kebenaran untuk endpoint.
+- **prompt*fitur*\*.md** adalah kontrak kerja per fitur.
+- Patuhi alur **continuous development** agar proyek tumbuh tanpa utang teknis.
